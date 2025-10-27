@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+
+<body class="admin-background">
+
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Admin Panel</h1>
+            <nav>
+                <a href="{% url 'logout' %}">Logout</a>
+            </nav>
+        </header>
+
+        <!-- Add Book Form -->
+        <section class="form-section">
+            <h2>Add New Book</h2>
+            <form method="POST" action="{% url 'add_book' %}" enctype="multipart/form-data" class="admin-form">
+                {% csrf_token %}
+                <input type="text" name="title" placeholder="Title" required>
+                <input type="text" name="author" placeholder="Author" required>
+                <input type="number" name="price" placeholder="Price" step="0.01" required>
+                <input type="number" name="quantity" placeholder="Quantity" required>
+                <textarea name="description" placeholder="Description (optional)" rows="4"></textarea>
+                <input type="file" name="image">
+                <button type="submit">Add Book</button>
+            </form>
+
+        </section>
+
+        <!-- Book Table -->
+        <section>
+            <h2>Book Management</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Cover</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Price (₹)</th>
+                        <th>Quantity</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>
+                            {% if book.image %}
+                            <img src="{{ book.image.url }}" class="book-image">
+                            {% else %}
+                            <img src="{% static 'images/default_book.png' %}" class="book-image">
+                            {% endif %}
+                        </td>
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.price }}</td>
+                        <td>{{ book.quantity }}</td>
+                        <td>
+                            <a href="{% url 'edit_book' book.id %}">Edit</a> |
+                            <a href="{% url 'delete_book' book.id %}"
+                                onclick="return confirm('Delete this book?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No books available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- User Table -->
+        <section>
+            <h2>User Management</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Date Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.date_joined }}</td>
+                        <td>
+                            {% if not user.is_superuser %}
+                            <a href="{% url 'delete_user' user.id %}"
+                                onclick="return confirm('Delete this user?')">Delete</a>
+                            {% else %}
+                            <span>Admin</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No users found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+</body>
+
+</html>

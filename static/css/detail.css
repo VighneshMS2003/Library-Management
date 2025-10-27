@@ -1,0 +1,87 @@
+/* styles.css */
+
+body.library-background {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.book-cover {
+    max-width: 200px;
+    height: auto;
+    float: right;
+    margin-left: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+a {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 10px 16px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    background-color: #2980b9;
+}
+
+a:last-of-type {
+    border: 1px solid;
+    background: none;
+    color: white;
+    padding: 0;
+    margin-top: 20px;
+    text-decoration:none;
+    background-color: #3498db;
+    display: inline-block;
+    margin: 10px 0;
+    padding: 10px 16px;
+}
+
+a:hover {
+    background-color: #2980b9;
+    
+    
+}
+
+@media screen and (max-width: 600px) {
+    .book-cover {
+        float: none;
+        display: block;
+        margin: 20px auto;
+    }
+
+    .container {
+        padding: 20px;
+        margin: 20px;
+    }
+}

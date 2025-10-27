@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ book.title }} - Details</title>
+    <link rel="stylesheet" href="{% static 'css/detail.css' %}">
+</head>
+<body class="library-background">
+    <div class="container">
+        <h2>{{ book.title }}</h2>
+
+        {% if book.image %}
+            <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-cover">
+        {% else %}
+            <img src="{% static 'images/default_book.png' %}" alt="No Image" class="book-cover">
+        {% endif %}
+
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Price:</strong> ₹{{ book.price }}</p>
+        <p><strong>Description:</strong> {{ book.description }}</p>
+
+        <a href="{% url 'issue_book' book.id %}">Issue this book</a><br>
+
+        <a href="{% url 'payment_page' book.id %}">Buy</a><br>  <!-- ✅ Correct URL -->
+
+        <br><br>
+        <a href="{% url 'browse_books' %}">Back to Books</a>
+    </div>
+</body>
+</html>

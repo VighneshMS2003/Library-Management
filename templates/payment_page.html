@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Payment for {{ book.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body class="library-background">
+    <div class="container">
+        <h2>Payment for: {{ book.title }}</h2>
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Price:</strong> ₹{{ book.price }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <h3>Select Payment Method:</h3>
+            <label><input type="radio" name="payment_method" value="UPI"> UPI</label><br>
+            <label><input type="radio" name="payment_method" value="Card"> Debit/Credit Card</label><br>
+            <label><input type="radio" name="payment_method" value="Cash"> Cash on Delivery</label><br><br>
+
+            <button type="submit">Confirm Payment</button>
+        </form>
+
+        <br>
+        <a href="{% url 'buy_book' book.id %}">← Back to Book Details</a>
+
+    </div>
+</body>
+
+</html>

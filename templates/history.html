@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Book History</title>
+    <link rel="stylesheet" href="{% static 'css/history.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">Book Portal</div>
+            <nav class="nav-links">
+                <a href="{% url 'browse_books' %}">Browse Books</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1>My Book History</h1>
+
+        <!-- Issued Books Section -->
+        <section class="history-section">
+            <h2>Issued Books</h2>
+            {% if issues %}
+                <ul class="book-list">
+                    {% for issue in issues %}
+                    <li class="book-card">
+                        <div>
+                            <strong>{{ issue.book.title }}</strong><br>
+                            Issued on: {{ issue.issue_date }}<br>
+                            {% if issue.return_date %}
+                                Returned on: {{ issue.return_date }}
+                            {% else %}
+                                <a class="action-button" href="{% url 'return_book' issue.id %}">Return</a>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No books issued yet.</p>
+            {% endif %}
+        </section>
+
+        <!-- Purchased Books Section -->
+        <section class="history-section">
+            <h2>Purchased Books</h2>
+            {% if purchases %}
+                <ul class="book-list">
+                    {% for purchase in purchases %}
+                    <li class="book-card">
+                        <div>
+                            <strong>{{ purchase.book.title }}</strong><br>
+                            Purchased on: {{ purchase.purchase_date }}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No purchases yet.</p>
+            {% endif %}
+        </section>
+    </main>
+
+</body>
+</html>

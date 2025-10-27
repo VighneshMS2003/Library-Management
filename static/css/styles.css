@@ -1,0 +1,203 @@
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Background for Library Pages */
+body.library-background {
+    background-image: url("https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1470&q=80");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+/* Overlay Container to improve readability */
+body.library-background .container {
+    background-color: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    color: #fff;
+    max-width: 1000px;
+    margin: 100px auto 40px;
+    padding: 40px 50px;
+    border-radius: 10px;
+}
+
+/* Headings */
+h2, h3 {
+    color: #f0db4f;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: rgba(52, 58, 64, 0.9);
+    color: #fff;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.navbar a {
+    color: #f0db4f;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a:focus {
+    text-decoration: none;
+    outline: none;
+}
+
+.navbar-left {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-right: 60px;
+
+}
+
+
+
+/* ---------------------------- */
+/* Browse Books List Styles */
+.book-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.book-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease;
+}
+
+.book-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.book-cover {
+    width: 100px;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-right: 25px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.book-info {
+    flex: 1;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f0db4f;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Actions (Buy / Issue links) */
+.book-info > div a {
+    color: #f0db4f;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 12px;
+    transition: color 0.3s ease;
+}
+
+.book-info > div a:hover {
+    color: #ffca28; /* lighter amber */
+}
+
+/* ___________________________________________ */
+/* ---------------------------- */
+/* Search Bar Styles */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.search-form input[type="text"] {
+    padding: 8px 12px;
+    padding-left: 30px;
+    border: none;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    width: 250px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.search-form input[type="text"]::placeholder {
+    color: #ccc;
+}
+
+.search-form input[type="text"]:focus {
+    background-color: rgba(255, 255, 255, 0.3);
+    outline: none;
+}
+
+.search-form button {
+    background-color: #f0db4f;
+    color: #333;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-form button:hover {
+    background-color: #ffca28;
+}
+
+
+
+
+/* ---------------------------- */
+/* History Page Styles */
